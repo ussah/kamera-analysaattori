@@ -1,0 +1,17 @@
+cat << 'EOF' > .gitignore
+# Ympäristömuuttujat ja salaisuudet
+.env
+
+# Kamera-analyysin testikuvat ja luodut raportit
+images/
+*.jpg
+*.jpeg
+*.png
+*_status.json
+*.log
+
+# Python välimuistit
+__pycache__/
+*.pyc
+EOF
+

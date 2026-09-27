@@ -1,0 +1,13 @@
+services:
+  kamera-analyysi:
+    build:
+      context: .
+      args:
+        GEMINI_API_KEY: "${GEMINI_API_KEY}"
+        IMAGE_DIR: "/app/images"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - IMAGE_DIR=/app/images
+    volumes:
+      # Mäpätään isäntäkoneen /home/xxx/yyy suoraan kontin /app/images -hakemistoon
+      - ${HOST_IMAGE_DIR}:/app/images
