@@ -25,17 +25,17 @@ def analyze_pair(ref_path, current_path, output_json_path):
         current_bytes = f.read()
 
     prompt = """
-    Saat kaksi kuvaa valvontakamerasta:
+    Saat kaksi kuvaa valvontakamerasta ulkotiloissa:
     1. REFERENSSIKUVA (normaalitilanne, kun kaikki on kunnossa).
     2. NYKYHETKEN KUVA (tuorein kuva).
 
     Vertaa NYKYHETKEN KUAVAA REFERENSSIKUVAAN.
-    Etsi oleellisia poikkeamia, kuten:
+    Etsi oleellisia poikkeamia, kuten - mutta ei rajoittuen:
     - Ylimääräiset henkilöt, ajoneuvot tai eläimet alueella
     - Auki olevat ovet, portit tai ikkunat
     - Kaatuneet esineet, poikkeavat esteet tai muut turvallisuusriskit
 
-    Huomioi: Pienet valaistus- ja varjomuutokset tai säävaihtelut eivät ole hälytyksen aiheita.
+    Huomioi: Pienet valaistus- ja varjomuutokset tai säävaihtelut eivät ole hälytyksen aiheita. Olemme suomessa jossa myös lumisade on normaalia. 
 
     Palauta tulos JSON-muodossa kentillä:
     - "status": "OK" tai "ALERT"
